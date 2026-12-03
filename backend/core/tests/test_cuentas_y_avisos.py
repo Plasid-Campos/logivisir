@@ -107,6 +107,13 @@ class RecuperarYCambiarClaveTests(TestCase):
         self.assertRedirects(resp, reverse("password_reset_done"))
         self.assertEqual(len(mail.outbox), 0)
 
+    def test_correo_mal_escrito_muestra_el_error(self):
+        resp = self.client.post(reverse("password_reset"), {"email": "duena-sin-arroba"})
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "Ingresa un correo válido")
+        self.assertContains(resp, 'value="duena-sin-arroba"')
+        self.assertEqual(len(mail.outbox), 0)
+
     def test_cambio_voluntario_de_clave_avisa_por_correo(self):
         self.client.login(username="duena", password="Segura123!")
         resp = self.client.post(reverse("cambiar_password"), {
