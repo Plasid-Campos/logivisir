@@ -45,6 +45,8 @@ CSRF_TRUSTED_ORIGINS = [
     for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
     if o.strip()
 ]
+# En vez del «Prohibido (403)» de Django, vuelve a abrir la pagina con un aviso.
+CSRF_FAILURE_VIEW = "core.csrf.csrf_falla"
 
 # Modo publicado con HTTPS: cookies solo por HTTPS, redireccion a HTTPS y HSTS.
 # Se deja apagado en local porque el servidor de desarrollo no usa HTTPS.
